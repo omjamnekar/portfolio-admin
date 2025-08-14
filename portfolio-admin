@@ -1,0 +1,675 @@
+{
+	"info": {
+		"_postman_id": "93e176f5-8052-4840-a00b-795be69c9bb9",
+		"name": "Portfolio Backend API (Full)",
+		"description": "Complete Postman collection for Portfolio Backend API including Auth, Portfolio, Blog, GitHub, Workflows, and Utility endpoints.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31253250",
+		"_collection_link": "https://weebhub.postman.co/workspace/portfolio-backend~2250cfdd-6941-4adf-9919-1eb80ff80dcb/collection/31253250-93e176f5-8052-4840-a00b-795be69c9bb9?action=share&source=collection_link&creator=31253250"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Get Token",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/token",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"yourpassword\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Admin Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/admin/profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Admin Profile",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"newname\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"currentPassword\": \"omJAMNEKAR@1234\",\n  \"newPassword\": \"omJAMNEKAR@12345\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/change-password",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"change-password"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Portfolio Public",
+			"item": [
+				{
+					"name": "Overview",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/overview",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"overview"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/stats",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"stats"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Certifications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/certifications",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"certifications"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Skills",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/skills",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"skills"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Projects",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/projects",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"projects"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Featured Projects",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/projects/featured",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"projects",
+								"featured"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Work Experience",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/work-experience",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"work-experience"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "mywork",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "myworkID",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Portfolio Admin",
+			"item": [
+				{
+					"name": "Create Certification",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"AWS Certified Solutions Architect\",\n  \"issuer\": \"Amazon Web Services\",\n  \"issueDate\": \"2024-01-15\",\n  \"credentialId\": \"AWS-CSA-2024-001\",\n  \"description\": \"Professional-level certification\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/admin/certifications",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"admin",
+								"certifications"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Skill Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"category\": \"Cloud Platforms\",\n  \"skills\": [\n    \"AWS\",\n    \"Azure\",\n    \"Google Cloud\",\n    \"Heroku\"\n  ],\n  \"description\": \"Cloud computing platforms\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/admin/skills",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"admin",
+								"skills"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Project",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Portfolio Backend API\",\n  \"description\": \"Comprehensive backend API for portfolio management\",\n  \"technologies\": [\n    \"Node.js\",\n    \"Express.js\",\n    \"MongoDB\",\n    \"TypeScript\"\n  ],\n  \"type\": \"api\",\n  \"github\": \"https://github.com/username/portfolio-backend\",\n  \"status\": \"completed\",\n  \"isFeatured\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/admin/projects",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"admin",
+								"projects"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Work Experience",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"company\": \"WhatBytes\",\n  \"role\": \"Flutter developer\",\n  \"period\": \"June 2025 to Current\",\n  \"location\": \"Toronto, Canada (Remote)\",\n  \"description\": \"Built high-performance Flutter apps\",\n  \"achievements\": [\n    \"Built high-performance Flutter apps using clean architecture\",\n    \"Integrated with APIs and real-time data with WebSocket\"\n  ],\n  \"technologies\": [\n    \"Flutter\",\n    \"Dart\",\n    \"WebSocket\",\n    \"Bloc\"\n  ],\n  \"isCurrentRole\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/admin/work-experience",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"admin",
+								"work-experience"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Additional Section - Interests",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"interest\",\n  \"title\": \"Interests\",\n  \"content\": {\n    \"items\": [\n      \"Coding\",\n      \"Problem Solving\",\n      \"Learning New Technologies\"\n    ]\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/admin/additional",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"admin",
+								"additional"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create mywork",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "GitHub",
+			"item": [
+				{
+					"name": "Fetch All Repos",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/github/fetch",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"github",
+								"fetch"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sync Single Repo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"repoId\": 123456\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/github/sync-single",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"github",
+								"sync-single"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GitHub Info",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/github/info",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"github",
+								"info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Published Repos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/github/portfolio/repos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"github",
+								"portfolio",
+								"repos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Featured Repos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/github/portfolio/repos/featured",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"github",
+								"portfolio",
+								"repos",
+								"featured"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GitHub Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/github/portfolio/stats",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"github",
+								"portfolio",
+								"stats"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Utils",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error Test",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/error-test",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"error-test"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000"
+		},
+		{
+			"key": "authToken",
+			"value": ""
+		}
+	]
+}
