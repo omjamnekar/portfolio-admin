@@ -29,6 +29,7 @@ api.interceptors.request.use(
     return config;
   },
   (error) => {
+    console.log(error);
     return Promise.reject(error);
   }
 );
@@ -37,6 +38,7 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    console.log(error);
     if (error.response?.status === 401) {
       // Handle unauthorized access
       if (typeof window !== "undefined") {
@@ -90,6 +92,8 @@ export const portfolioAPI = {
 
   // Projects
   getProjects: () => api.get("/api/portfolio/admin/projects"),
+  // getFeaturedProjects: () => api.get("/api/portfolio/projects/"),
+
   createProject: (data: any) => api.post("/api/portfolio/admin/projects", data),
   updateProject: (id: string, data: any) =>
     api.patch(`/api/portfolio/admin/projects/${id}`, data),
@@ -134,8 +138,8 @@ export const portfolioAPI = {
 // GitHub API
 export const githubAPI = {
   fetchRepos: () => api.post("/api/github/fetch"),
-  syncSingleRepo: (repoId: number) =>
-    api.post("/api/github/sync-single", { repoId }),
+  syncSingleRepo: (repoName: string) =>
+    api.post("/api/github/sync-single", { repoName }),
   getGithubInfo: () => api.get("/api/github/info"),
   getRepos: () => api.get("/api/github/admin/repos"),
   updateRepo: (id: string, data: any) =>
