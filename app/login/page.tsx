@@ -115,11 +115,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 text-xs text-dark-400">
-          <p>
-            API: {process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}
-          </p>
-        </div>
+       
       </div>
     </div>
   )
